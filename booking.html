@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare Pro - Service Booking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ffb200;
+            --secondary-color: #ff0000;
+            --background-color: #f4f6f7;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        .header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 300px;
+            height:auto;
+            margin-right: 10px;
+        }
+        .nav .logo img {
+            width:300px;
+            height: 20px;
+            padding-left: 50px;;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover {
+            color: #ff0000;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+        }
+
+        /* Booking Form Styling */
+        .booking-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .booking-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid var(--white);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Services Benefits */
+        .services-benefits {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .benefits-list {
+            list-style-type: none;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .benefits-list i {
+            color: var(--secondary-color);
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .booking-section {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Error Styling */
+        .error {
+            border-color: #e74c3c !important;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <div class="logo-container">
+                <img src="/logo.jpg" alt="carhub Logo" class="logo">
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="/index.html" class="nav-link"><i class="fas fa-home"></i>Home</a>
+                <a href="/service.html" class="nav-link"><i class="fas fa-wrench"></i>Services</a>
+                <a href="/about.html" class="nav-link"><i class="fas fa-car"></i>About Us</a>
+                <a href="/contact.html" class="nav-link"><i class="fas fa-phone"></i>Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="booking-section">
+            <div class="booking-form">
+                <h2>Schedule Your Service</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="carModel">Car Model</label>
+                        <input type="text" id="carModel" class="form-control" required>
+                        <div class="error-message" id="carModelError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Service Type</label>
+                        <select id="serviceType" class="form-control" required>
+                            <option value="">Select Service</option>
+                            <option value="oil-change">Oil Change</option>
+                            <option value="brake-service">Brake Service</option>
+                            <option value="tire-rotation">Tire Rotation</option>
+                            <option value="full-inspection">Full Inspection</option>
+                            <option value="oil-change">Electrical repair</option>
+                            <option value="brake-service">Body & trim</option>
+                            <option value="tire-rotation">Transmission repair</option>
+                            <option value="full-inspection">Battery</option>
+                            <option value="oil-change">AC repair</option>
+                            <option value="brake-service">Accidental repair</option>
+                            <option value="tire-rotation">Body paint</option>
+                            <option value="full-inspection">Car washing</option>
+                            <option value="oil-change">Engine Diagnostic</option>
+                            <option value="brake-service">Parts services</option>
+                            <option value="tire-rotation">Preiodic Maintenance service</option>
+                        </select>
+                        <div class="error-message" id="serviceTypeError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date</label>
+                        <input type="date" id="preferredDate" class="form-control" required>
+                        <div class="error-message" id="preferredDateError"></div>
+                    </div>
+                    <button type="submit" class="btn" id="submitBtn">Book Service</button>
+                </form>
+            </div>
+
+            <div class="services-benefits">
+                <h2>Why Choose AutoCare Pro?</h2>
+                <ul class="benefits-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Expert Technicians with Years of Experience
+                    </li>
+                    <li>
+                        <i class="fas fa-tools"></i>
+                        State-of-the-Art Diagnostic Equipment
+                    </li>
+                    <li>
+                        <i class="fas fa-tags"></i>
+                        Competitive Pricing and Transparent Estimates
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        Quick Turnaround Times
+                    </li>
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        90-Day Warranty on All Services
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('bookingForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Validation functions
+            function validateName() {
+                const name = document.getElementById('name');
+                const nameError = document.getElementById('nameError');
+                const nameRegex = /^[A-Za-z\s]{3,50}$/;
+
+                if (!nameRegex.test(name.value)) {
+                    name.classList.add('error');
+                    nameError.textContent = 'Please enter a valid name (3-50 characters)';
+                    return false;
+                }
+                name.classList.remove('error');
+                nameError.textContent = '';
+                return true;
+            }
+
+            function validateEmail() {
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailRegex.test(email.value)) {
+                    email.classList.add('error');
+                    emailError.textContent = 'Please enter a valid email address';
+                    return false;
+                }
+                email.classList.remove('error');
+                emailError.textContent = '';
+                return true;
+            }
+
+            function validatePhone() {
+                const phone = document.getElementById('phone');
+                const phoneError = document.getElementById('phoneError');
+                const phoneRegex = /^[0-9]{10}$/;
+
+                if (!phoneRegex.test(phone.value.replace(/\D/g, ''))) {
+                    phone.classList.add('error');
+                    phoneError.textContent = 'Please enter a valid 10-digit phone number';
+                    return false;
+                }
+                phone.classList.remove('error');
+                phoneError.textContent = '';
+                return true;
+            }
+
+            function validateForm() {
+                return validateName() && validateEmail() && validatePhone();
+            }
+
+            // Event listeners
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                if (validateForm()) {
+                    submitBtn.classList.add('btn-loading');
+                    
+                    // Simulate form submission
+                    setTimeout(() => {
+                        submitBtn.classList.remove('btn-loading');
+                        alert('Booking Successful! We will contact you shortly.');
+                        form.reset();
+                    }, 2000);
+                }
+            });
+
+            // Real-time validation
+            document.getElementById('name').addEventListener('input', validateName);
+            document.getElementById('email').addEventListener('input', validateEmail);
+            document.getElementById('phone').addEventListener('input', validatePhone);
+        });
+    </script>
+</body>
+</html>

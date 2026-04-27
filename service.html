@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarHub - Our Services</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ffb200;
+            --secondary-color: #ff0000;
+            --text-color: #333;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        /* Header Navigation */
+        .header {
+            background-color: #ffb200;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 300px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover {
+            color: #ff0000;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('/service_logo.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .service-card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .service-details {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255,255,255,0.95);
+            padding: 20px;
+            text-align: center;
+            overflow-y: auto;
+        }
+        li{
+            list-style: none;
+        }
+        .book-now-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .book-now-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        /* Pricing Packages */
+        .pricing-section {
+            background-color: var(--white);
+            padding: 50px 0;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .pricing-tab {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: var(--light-bg);
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .pricing-tab.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .pricing-content {
+            display: none;
+        }
+
+        .pricing-content.active {
+            display: block;
+        }
+
+        .pricing-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="/logo.jpg" alt="AutoCare Pro Logo" class="logo">
+            </div>
+            <nav>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-menu" id="navMenu">
+                    <a href="/index.html" class="nav-link"><i class="fas fa-home"></i>Home</a>
+                    <a href="#" class="nav-link"><i class="fas fa-wrench"></i>Services</a>
+                    <a href="/about.html" class="nav-link"><i class="fas fa-car"></i>About Us</a>
+                    <a href="/contact.html" class="nav-link"><i class="fas fa-phone"></i>Contact Us</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Our Premium Services</h2>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-grid">
+        <div class="service-card" data-service="oil-change">
+            <div class="service-card-content">
+                <i class="fas fa-oil-can service-icon"></i>
+                <h3>Oil Change</h3>
+                <p>Keep your engine running smoothly</p>
+                <a href="#" class="book-now-btn">Book Now</a>
+            </div>
+            <div class="service-details" id="oil-change-details">
+                <h3>Comprehensive Oil Change Service</h3>
+                <p>Our expert technicians perform a thorough oil change using high-quality oils suited to your vehicle's specific needs. We ensure optimal engine performance and longevity.</p>
+                <ul>
+                    <li>Premium oil filter replacement</li>
+                    <li>Complete engine inspection</li>
+                    <li>Lubrication of chassis components</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card" data-service="brake-repair">
+            <div class="service-card-content">
+                <i class="fas fa-car-crash service-icon"></i>
+                <h3>Brake Repair</h3>
+                <p>Ensure your safety on the road</p>
+                <a href="#" class="book-now-btn">Book Now</a>
+            </div>
+            <div class="service-details" id="brake-repair-details">
+                <h3>Comprehensive Brake System Service</h3>
+                <p>We provide complete brake system diagnostics and repair. From pad replacement to rotor resurfacing, we ensure your vehicle stops precisely when you need it to.</p>
+                <ul>
+                    <li>Brake pad and rotor inspection</li>
+                    <li>Hydraulic system check</li>
+                    <li>Performance testing</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card" data-service="tire-service">
+            <div class="service-card-content">
+                <i class="fas fa-tire service-icon"></i>
+                <h3>Tire Service</h3>
+                <p>Maximize your vehicle's performance</p>
+                <a href="#" class="book-now-btn">Book Now</a>
+            </div>
+            <div class="service-details" id="tire-service-details">
+                <h3>Complete Tire Care Package</h3>
+                <p>From rotation and balancing to complete tire replacement, we ensure your tires are in top condition for safety and efficiency.</p>
+                <ul>
+                    <li>Tire rotation</li>
+                    <li>Wheel alignment</li>
+                    <li>Tire pressure check</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section class="pricing-section">
+        <div class="pricing-container">
+            <h2>Our Service Packages</h2>
+            <div class="pricing-tabs">
+                <div class="pricing-tab active" data-tab="basic">Basic Package</div>
+                <div class="pricing-tab" data-tab="premium">Premium Package</div>
+                <div class="pricing-tab" data-tab="complete">Complete Package</div>
+            </div>
+            <div class="pricing-content active" id="basic-package">
+                <div class="pricing-card">
+                    <h3>Basic Service Package</h3>
+                    <p>Perfect for routine maintenance</p>
+                    <ul>
+                        <li>Oil Change</li>
+                        <li>Basic Inspection</li>
+                        <li>Tire Rotation</li>
+                    </ul>
+                    <p class="price">&#8377; 1000</p>
+                </div>
+            </div>
+            <div class="pricing-content" id="premium-package">
+                <div class="pricing-card">
+                    <h3>Premium Service Package</h3>
+                    <p>Comprehensive vehicle care</p>
+                    <ul>
+                        <li>Oil Change</li>
+                        <li>Brake Inspection</li>
+                        <li>Tire Rotation & Balance</li>
+                        <li>Fluid Top-up</li>
+                    </ul>
+                    <p class="price">&#8377; 3500</p>
+                </div>
+            </div>
+            <div class="pricing-content" id="complete-package">
+                <div class="pricing-card">
+                    <h3>Complete Service Package</h3>
+                    <p>Total vehicle maintenance solution</p>
+                    <ul>
+                        <li>All Premium Package Services</li>
+                        <li>Comprehensive Diagnostic</li>
+                        <li>Brake Pad Replacement</li>
+                        <li>Full Engine Check</li>
+                    </ul>
+                    <p class="price">&#8377; 6500</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            mobileMenuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Service Card Interaction
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            serviceCards.forEach(card => {
+                const bookNowBtn = card.querySelector('.book-now-btn');
+                const serviceDetails = card.querySelector('.service-details');
+
+                // Hover and Click Interaction
+                card.addEventListener('mouseenter', () => {
+                    serviceDetails.style.display = 'block';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    serviceDetails.style.display = 'none';
+                });
+
+                bookNowBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    alert('Booking service: ' + card.getAttribute('data-service'));
+                });
+            });
+
+            // Pricing Tabs
+            const pricingTabs = document.querySelectorAll('.pricing-tab');
+            const pricingContents = document.querySelectorAll('.pricing-content');
+
+            pricingTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    pricingTabs.forEach(t => t.classList.remove('active'));
+                    pricingContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    document.getElementById(`${tab.dataset.tab}-package`).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarHub - Contact</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: #ffb200;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar .logo img {
+            width:300px;
+            height: 50px;
+            padding-left: 50px;;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover {
+            color: #ff0000;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+        }
+        .contact-container {
+            display: flex;
+            padding: 4rem 5%;
+            gap: 50px;
+        }
+        .contact-form, .contact-info {
+            width: 50%;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 5px rgba(0,119,204,0.5);
+        }
+        .contact-form button {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .contact-form button:hover {
+            background-color: #ff0000
+        }
+        .contact-info .contact-details {
+            margin-bottom: 20px;
+        }
+        .contact-info .contact-details i {
+            margin-right: 10px;
+            color: #ff0000;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            color: #333;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: #ff0000;
+        }
+        .map-container {
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+        }
+        #successMessage {
+            display: none;
+            background-color: #ffb200;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .footer {
+            background-color: #ffb200;
+            color: black;
+            text-align: center;
+            padding: 20px;
+        }
+        .footer .logo img {
+            width: 300px;
+            height:50px;
+        }
+        @media screen and (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+            }
+            .contact-form, .contact-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/logo.jpg" alt="AutoCare Pro Logo">
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="/index.html" class="nav-link"><i class="fas fa-home"></i>Home</a>
+            <a href="/service.html" class="nav-link"><i class="fas fa-wrench"></i>Services</a>
+            <a href="/about.html" class="nav-link"><i class="fas fa-car"></i>About Us</a>
+            <a href="#" class="nav-link"><i class="fas fa-phone"></i>Contact Us</a>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+        <!-- Contact Form -->
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <input type="tel" id="phone" placeholder="Phone Number">
+                <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <div id="successMessage">
+                Thank you! Your message has been sent successfully.
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <div class="contact-details">
+                <p><i class="fas fa-phone"></i>+91 94725 92543</p>
+                <p><i class="fas fa-envelope"></i>ranvirksingh5@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i>Kanti Factory Rd, near PNB, New Colony, Kankarbagh, Kumhrar, Patna, Bihar 800020, India</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12345.67890!2d-73.9876!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQyJzQ2LjEiTiA3M8KwNTknMTQuNiJX!5e0!3m2!1sen!2sus!4v1234567890" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="logo">
+            <img src="/logo.jpg" alt="carhub Logo">
+        </div>
+        <p>&copy; 2024 CarHub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Basic form validation
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (name && email && message) {
+                // Here you would typically send the form data to a server
+                // For this example, we'll just show a success message
+                document.getElementById('successMessage').style.display = 'block';
+                this.reset();
+
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

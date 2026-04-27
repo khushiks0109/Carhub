@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarHub - About Us</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: #ffb200;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar .logo img {
+            width: 450px;
+            height: 50px;
+            padding-left: 120px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover {
+            color: #ff0000;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+        }
+
+        /* Banner */
+        .banner {
+            background: url('/about_logo.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .banner .logo {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* About Section */
+        .about-section {
+            display: flex;
+            padding: 4rem 5%;
+        }
+        .about-content, .about-images {
+            width: 50%;
+            padding: 0 20px;
+        }
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .about-images img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .about-images img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Team Section */
+        .team-section {
+            background-color: #f4f4f4;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .team-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .team-card img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        .team-card .bio {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .team-card:hover .bio {
+            opacity: 1;
+        }
+
+        /* Testimonial Carousel */
+        .testimonial-section {
+            padding: 4rem 5%;
+            background-color: #ffb200;
+            color: white;
+        }
+        .testimonial-carousel {
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+        .testimonial {
+            min-width: 100%;
+            text-align: center;
+            transition: transform 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .navbar, .about-section, .team-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .about-content, .about-images, .navbar .nav-links {
+                width: 100%;
+            }
+            .navbar .nav-links {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/logo.jpg" alt="AutoCare Pro Logo">
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="/index.html" class="nav-link"><i class="fas fa-home"></i>Home</a>
+            <a href="/service.html" class="nav-link"><i class="fas fa-wrench"></i>Services</a>
+            <a href="#" class="nav-link"><i class="fas fa-car"></i>About Us</a>
+            <a href="/contact.html" class="nav-link"><i class="fas fa-phone"></i>Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <section class="banner">
+        <h1>Driven by Passion, Fueled by Expertise</h1>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2>Our Story</h2>
+            <p>Founded in 2019 by <b><i>Ranvir Singh</i></b>, CarHub is a modern multi-brand car service center dedicated to quality and customer satisfaction. With a skilled team and state-of-the-art tools, we offer reliable diagnostics, repairs, and maintenance for all car brands. At CarHub, we make car servicing convenient, transparent, and hassle-free</p>
+            <h3>Our Vision</h3>
+            <p>At CarHub, we aim to revolutionize car servicing by offering innovative, transparent, and customer-focused solutions. Our vision is to be the most trusted car care partner, ensuring every vehicle runs at its best while making car servicing a seamless and stress-free experience for our customers.</p>
+        </div>
+        <div class="about-images">
+            <img src="/carhub.jpg" alt="Service Center">
+            <img src="/team.jpg" alt="Team Working">
+            <img src="/tool.jpg" alt="Automotive Tools">
+            <img src="/repair.jpg" alt="Diagnostic Center">
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <h2>Our Expert Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="/photo.jpg" alt="">
+                <h3>Ranvir Singh</h3>
+                <p>Owner</p>
+                <div class="bio">
+                    <p>A visionary entrepreneur passionate about revolutionizing the car servicing industry with innovation and customer-centric solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Carousel -->
+    <section class="testimonial-section">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-carousel" id="testimonialCarousel">
+            <div class="testimonial">
+                <p>"AutoCare Pro transformed my vehicle's performance. Their attention to detail is unmatched!"</p>
+                <h4>- Khushi Singh</h4>
+            </div>
+            <div class="testimonial">
+                <p>"Professional, fast, and incredibly knowledgeable. I wouldn't trust my car with anyone else."</p>
+                <h4>- Vipul Singh</h4>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Testimonial Carousel
+        const carousel = document.getElementById('testimonialCarousel');
+        const testimonials = carousel.querySelectorAll('.testimonial');
+        let currentIndex = 0;
+
+        function rotateTestimonials() {
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        setInterval(rotateTestimonials, 5000);
+    </script>
+</body>
+</html>

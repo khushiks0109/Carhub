@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarHub - Expert Car Service Center</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ffb200;
+            --secondary-color: #ff0000;
+            --text-color: #000;
+            --light-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Header Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffb200;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 300px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover {
+            color: #ff0000;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-image: url(/Home.jpg) ;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff0000;
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background-color: #e6f2ff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .review-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .review-text {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #ffb200;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="/logo.jpg" alt="carhub Logo" class="logo">
+            </div>
+            <nav>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#home" class="nav-link"><i class="fas fa-home"></i>Home</a>
+                    <a href="/service.html" class="nav-link"><i class="fas fa-wrench"></i>Services</a>
+                    <a href="/about.html" class="nav-link"><i class="fas fa-car"></i>About Us</a>
+                    <a href="/contact.html" class="nav-link"><i class="fas fa-phone"></i>Contact Us</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Expert Care for Every Drive</h2>
+            <a href="/booking.html" class="btn-primary">Book a Service</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="service-card">
+                <img src="/Engine.jpg " alt="Engine Repair" class="service-image">
+                <div class="service-content">
+                    <i class="fas fa-wrench service-icon"></i>
+                    <h3>Engine Repair</h3>
+                    <p>Professional and reliable service</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="/carwash.jpg" alt="Car Washing" class="service-image">
+                <div class="service-content">
+                    <i class="fas fa-car service-icon"></i>
+                    <h3>Car Washing</h3>
+                    <p>Professional and reliable service</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="/checkup.jpg" alt="Diagnostic Check" class="service-image">
+                <div class="service-content">
+                    <i class="fas fa-stethoscope service-icon"></i>
+                    <h3>Diagnostic Check</h3>
+                    <p>Professional and reliable service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="review-container">
+            <div class="review-text">"Outstanding service! AutoCare Pro fixed my car quickly and professionally."</div>
+            <div class="review-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="review-author">- Khushi Singh</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <div class="footer-logo">
+                    <img src="/logo.jpg" alt="AutoCare Pro Logo" class="logo">
+                </div>
+                <p>Expert automotive care and maintenance services.</p>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p>Kanti Factory Rd, near PNB, New Colony, Kankarbagh, Kumhrar, Patna, Bihar 800020, India</p>
+                <p>Phone: +91 94725 92543</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            // Mobile menu toggle
+            mobileMenuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu after navigation
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Reviews carousel (basic implementation)
+            const reviews = [
+                {
+                    text: '"Outstanding service! AutoCare Pro fixed my car quickly and professionally."',
+                    author: 'Vipul',
+                    rating: 5
+                },
+                {
+                    text: '"Reliable and trustworthy. I recommend them to everyone."',
+                    author: 'Rishab',
+                    rating: 5
+                }
+            ];
+
+            const reviewTextEl = document.querySelector('.review-text');
+            const reviewAuthorEl = document.querySelector('.review-author');
+            const reviewRatingEl = document.querySelector('.review-rating');
+            let currentReviewIndex = 0;
+
+            function updateReview() {
+                const currentReview = reviews[currentReviewIndex];
+                reviewTextEl.textContent = currentReview.text;
+                reviewAuthorEl.textContent = `- ${currentReview.author}`;
+                
+                // Update rating stars
+                reviewRatingEl.innerHTML = Array(currentReview.rating)
+                    .fill()
+                    .map(() => '<i class="fas fa-star"></i>')
+                    .join('');
+            }
+
+            // Auto-rotate reviews every 5 seconds
+            setInterval(() => {
+                currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
+                updateReview();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
